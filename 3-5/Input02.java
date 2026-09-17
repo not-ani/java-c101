@@ -2,30 +2,14 @@ import javax.swing.JOptionPane;
 
 public class Input02 {
     public static void main(String[] args) {
-        
         JOptionPane.showMessageDialog(null,
-                "There's no input here, just a message",
-                "Title",
-                0);
+                "Let's calculate your age next year.",
+                "Age calculator", JOptionPane.INFORMATION_MESSAGE);
 
-        
-        String input1 = (String)JOptionPane.showInputDialog(null,
-                "Is this a question?",
-                "Dialog Title",
-                2,
-                null,
-                null,
-                "Type something here.");
-        
-        
-        String[] acceptableValues = {"Choice 1", "Choice 2", "Choice 3"};
-        String input2 = (String)JOptionPane.showInputDialog(null,
-                "Is this a question?",
-                "Dialog Title",
-                2,
-                null,
-                acceptableValues,
-                acceptableValues[1]);
-                
+        String input = (String) JOptionPane.showInputDialog(null,
+                "How old are you?", "Your age",
+                JOptionPane.QUESTION_MESSAGE, null, null, "18");
+        int age = Integer.parseInt(input);
+        System.out.println("Next year you will be " + (age + 1) + " years old.");
     }
 }

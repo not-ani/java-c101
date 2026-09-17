@@ -1,22 +1,18 @@
 import java.util.Scanner;
 
 public class Input04 {
-    public static void main(String[] args){
-        Scanner sc = new Scanner(Input04.class.getResourceAsStream("input04text.txt"));      
-        
-        //Edit these lines to advance the scanner
-        sc.nextLine();
-        System.out.println(sc.nextLine());
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(Input04.class.getResourceAsStream("input04text.txt"));
 
-        
-        
-        //Does this line contain "BlueBumper"?
+        // Skip the first three lines to reach the line with BlueBumper.
+        sc.nextLine();
+        sc.nextLine();
+        sc.nextLine();
+
         System.out.println(sc.findInLine("BlueBumper"));
-        //Store the next two numbers as xPosition and yPosition
-        //Print these positions
-        
-        
-        System.out.println("X: "        +", Y: "        );
+        int xPosition = sc.nextInt();
+        int yPosition = sc.nextInt();
+        System.out.println("X: " + xPosition + ", Y: " + yPosition);
         sc.close();
-    }    
+    }
 }

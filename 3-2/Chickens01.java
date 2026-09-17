@@ -1,17 +1,29 @@
 public class Chickens01 {
   public static void main(String[] args) {
-    // Put yout code here
-    int eggsPerChicken = 5;
-    int chickenCount = 3;
+    // First scenario: 5 eggs per chicken, starting with 3 chickens.
+    int eggsPChkn = 5;
+    int chknCount = 3;
 
-    int totalEggs = chickenCount * eggsPerChicken;
+    int T_egg = chknCount * eggsPChkn;
 
-    chickenCount++;
-    totalEggs += chickenCount * eggsPerChicken;
+    chknCount++;
+    T_egg += chknCount * eggsPChkn;
 
-    chickenCount /= 2;
-    totalEggs += chickenCount * eggsPerChicken;
+    chknCount /= 2;
+    T_egg += chknCount * eggsPChkn;
 
-    System.out.println(totalEggs);
+    System.out.println(T_egg);
+
+    eggsPChkn = 4;
+    chknCount = 8;
+    T_egg = chknCount * eggsPChkn;
+
+    chknCount++;
+    T_egg += chknCount * eggsPChkn;
+
+    chknCount /= 2;
+    T_egg += chknCount * eggsPChkn;
+
+    System.out.println(T_egg);
   }
 }
