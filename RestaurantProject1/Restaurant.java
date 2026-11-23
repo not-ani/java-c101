@@ -13,13 +13,14 @@ public class Restaurant {
         this.hoursOpen = hoursOpen;
     }
 
-    public String getName() {
-        return name;
-    }
+  public String getName() {
+      return name;
+  }
 
     public void setName(String name) {
         this.name = name;
     }
+
 
     public int getWaitTimeMinutes() {
         return waitTimeMinutes;
@@ -53,7 +54,6 @@ public class Restaurant {
         this.hoursOpen = hoursOpen;
     }
 
-    @Override
     public String toString() {
         return "Name: " + name + "\n"
                 + "Wait time: " + waitTimeMinutes + " minutes\n"

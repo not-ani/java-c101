@@ -6,13 +6,14 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Restaurant name (example: Ani's Restaurant): ");
-        String name = scanner.nextLine();
+      String name = scanner.nextLine();
 
         System.out.print("Wait time in minutes (example: 30): ");
         int waitTimeMinutes = Integer.parseInt(scanner.nextLine());
 
         System.out.print("Rating from 1 to 5 (example: 5): ");
         int rating = Integer.parseInt(scanner.nextLine());
+
 
         System.out.print("Price range (example: $55 - $85): ");
         String priceRange = scanner.nextLine();
@@ -25,9 +26,7 @@ public class Main {
         restaurants.add(restaurant);
 
         System.out.println("\nRestaurant saved:");
-        for (Restaurant savedRestaurant : restaurants) {
-            System.out.println(savedRestaurant);
-        }
+        System.out.println(restaurants.get(0));
         scanner.close();
     }
 }
