@@ -1,17 +1,25 @@
 # Restaurant project
 
-The program asks for a restaurant's details, creates a `Restaurant`, saves it in an `ArrayList<Restaurant>`, and prints its information.
+My program asks you for information about a restaurant, saves it, and prints it out.
 
-## Why each requirement is included
+## What I added and why
 
-1. The `name` field identifies the restaurant. The constructor accepts the name along with the wait time, rating, price range, and hours open so the object starts with all five values. Every field is private. Getters let other classes read the values, and setters let them change the values through methods.
-2. The `toString()` method returns all five fields on separate, labeled lines. This makes printing a `Restaurant` show readable details instead of the default object text.
-3. `Main` uses `Scanner` to ask for every field. Each prompt includes an example to show the expected input. Reading each answer as a full line keeps spaces in names and hours. The wait time and rating are converted to integers, so those answers must be whole numbers.
-4. After collecting the answers, `Main` passes them to the constructor to create one `Restaurant`. This puts the user's entries together in an object that the program can use.
-5. `Main` creates an `ArrayList<Restaurant>` and adds the new object with `add()`. The list stores restaurant objects together and leaves room to add more in a future version. The program prints the saved entry using its `toString()` method.
+1. I added a `name` field so you can tell which restaurant the information belongs to. I updated the constructor to take the name along with the other details. All the fields are private, so I use getters to read them and setters to change them.
+2. I added `toString()` so the restaurant's information prints with a label for each field on its own line. This makes the output easier to read.
+3. In `Main`, I used `Scanner` to ask for the name, wait time, rating, price range, and hours open. Each question has an example so you know what to type. The wait time and rating need to be whole numbers.
+4. I used the answers to create a `Restaurant` object. This keeps all the information about that restaurant together.
+5. I created an `ArrayList<Restaurant>` and added the object to it. Right now the list only has one restaurant, but it can hold more if I add that option later.
 
-## Run
+## How to run it
 
-From this folder, run `javac Main.java Restaurant.java` and then `java Main`.
+From this folder, run `javac Main.java Restaurant.java`, then run `java Main`.
 
-For example, enter `Ani's Restaurant`, `30`, `5`, `$55 - $85`, and `Mon-Fri 10am-11pm, Sat-Sun closed` at the five prompts. The program prints those values with labels after `Restaurant saved:`.
+When the program asks, you can try these answers:
+
+- Name: Ani's Restaurant
+- Wait time: 30
+- Rating: 5
+- Price range: $55 - $85
+- Hours open: Mon-Fri 10am-11pm, Sat-Sun closed
+
+After you answer all five questions, the program prints the restaurant's information.
