@@ -1,16 +1,17 @@
 # Restaurant project
 
-This program asks for a restaurant's details, stores them in a `Restaurant` object, adds that object to an `ArrayList`, and prints the result.
+The program asks for a restaurant's details, creates a `Restaurant`, saves it in an `ArrayList<Restaurant>`, and prints its information.
 
-## What I learned from the new requirements
+## Why each requirement is included
 
-- **Name field and constructor:** I added a name to the restaurant's data and made the constructor accept it. That way, a new `Restaurant` has its name when it is created.
-- **Private fields, getters, and setters:** I made the fields private so other classes use methods to read or change them. Each getter returns one field, and each setter updates one field.
-- **User input:** `Main` uses a `Scanner` to ask for every field. Each prompt includes an example so the person running the program knows what to type.
-- **Creating a restaurant:** After reading the answers, `Main` passes them to the `Restaurant` constructor. The object then contains the user's answers instead of fixed sample values.
-- **ArrayList:** `Main` creates an `ArrayList<Restaurant>` and adds the new restaurant to it. A list lets the program keep restaurant objects together and could hold more later.
-- **`toString()`:** The `Restaurant` class puts each field on a labeled line. Printing a restaurant uses this method, so the output is easy to read.
+1. The `name` field identifies the restaurant. The constructor accepts the name along with the wait time, rating, price range, and hours open so the object starts with all five values. Every field is private. Getters let other classes read the values, and setters let them change the values through methods.
+2. The `toString()` method returns all five fields on separate, labeled lines. This makes printing a `Restaurant` show readable details instead of the default object text.
+3. `Main` uses `Scanner` to ask for every field. Each prompt includes an example to show the expected input. Reading each answer as a full line keeps spaces in names and hours. The wait time and rating are converted to integers, so those answers must be whole numbers.
+4. After collecting the answers, `Main` passes them to the constructor to create one `Restaurant`. This puts the user's entries together in an object that the program can use.
+5. `Main` creates an `ArrayList<Restaurant>` and adds the new object with `add()`. The list stores restaurant objects together and leaves room to add more in a future version. The program prints the saved entry using its `toString()` method.
 
 ## Run
 
 From this folder, run `javac Main.java Restaurant.java` and then `java Main`.
+
+For example, enter `Ani's Restaurant`, `30`, `5`, `$55 - $85`, and `Mon-Fri 10am-11pm, Sat-Sun closed` at the five prompts. The program prints those values with labels after `Restaurant saved:`.

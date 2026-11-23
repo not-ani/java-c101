@@ -28,5 +28,6 @@ public class Main {
         for (Restaurant savedRestaurant : restaurants) {
             System.out.println(savedRestaurant);
         }
+        scanner.close();
     }
 }
