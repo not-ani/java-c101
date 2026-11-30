@@ -1,32 +1,51 @@
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.print("Restaurant name (example: Ani's Restaurant): ");
-      String name = scanner.nextLine();
-
-        System.out.print("Wait time in minutes (example: 30): ");
-        int waitTimeMinutes = Integer.parseInt(scanner.nextLine());
-
-        System.out.print("Rating from 1 to 5 (example: 5): ");
-        int rating = Integer.parseInt(scanner.nextLine());
-
-
-        System.out.print("Price range (example: $55 - $85): ");
-        String priceRange = scanner.nextLine();
-
-        System.out.print("Hours open (example: Mon-Fri 10am-11pm, Sat-Sun closed): ");
-        String hoursOpen = scanner.nextLine();
-
-        Restaurant restaurant = new Restaurant(name, waitTimeMinutes, rating, priceRange, hoursOpen);
         ArrayList<Restaurant> restaurants = new ArrayList<>();
-        restaurants.add(restaurant);
+        Random random = new Random();
+        File file = new File("src/restaurants.txt");
 
-        System.out.println("\nRestaurant saved:");
-        System.out.println(restaurants.get(0));
-        scanner.close();
+        try {
+            loadRestaurants(file, restaurants);
+            printRandomRestaurant(restaurants, random);
+        } catch (FileNotFoundException exception) {
+            System.err.println("Could not open " + file.getPath() + ". Run from the project folder.");
+        }
+    }
+
+    private static void loadRestaurants(File file, ArrayList<Restaurant> restaurants)
+            throws FileNotFoundException {
+        try (Scanner scanner = new Scanner(file, "UTF-8")) {
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                if (line.isBlank()) {
+                    continue;
+                }
+
+                String[] fields = line.split(",");
+                Restaurant restaurant = new Restaurant(
+                        fields[0].trim(),
+                        Double.parseDouble(fields[1].trim()),
+                        Double.parseDouble(fields[2].trim()),
+                        Double.parseDouble(fields[3].trim()),
+                        Double.parseDouble(fields[4].trim()),
+                        fields[5].trim());
+                restaurants.add(restaurant);
+            }
+        }
+    }
+
+    private static void printRandomRestaurant(ArrayList<Restaurant> restaurants, Random random) {
+        if (restaurants.isEmpty()) {
+            System.out.println("No restaurants to choose from.");
+            return;
+        }
+
+        System.out.println(restaurants.get(random.nextInt(restaurants.size())));
     }
 }

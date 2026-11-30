@@ -1,25 +1,22 @@
 # Restaurant project
 
-My program asks you for information about a restaurant, saves it, and prints it out.
+My program reads 62 restaurants from a file and prints one at random.
 
 ## What I added and why
 
-1. I added a `name` field so you can tell which restaurant the information belongs to. I updated the constructor to take the name along with the other details. All the fields are private, so I use getters to read them and setters to change them.
-2. I added `toString()` so the restaurant's information prints with a label for each field on its own line. This makes the output easier to read.
-3. In `Main`, I used `Scanner` to ask for the name, wait time, rating, price range, and hours open. Each question has an example so you know what to type. The wait time and rating need to be whole numbers.
-4. I used the answers to create a `Restaurant` object. This keeps all the information about that restaurant together.
-5. I created an `ArrayList<Restaurant>` and added the object to it. Right now the list only has one restaurant, but it can hold more if I add that option later.
+1. I put `restaurants.txt` in the `src` folder so the program has a list to read. In `Main.java`, `loadRestaurants` opens it with `File` and reads one line at a time with `Scanner`. The method splits each line at the commas, trims the spaces, and converts the four numbers to `double` so it can keep decimals. The comma at the end doesn't add a value.
+2. I use one `Restaurant` object for each line so the name, four numbers, and hours stay together. The file doesn't say what the numbers mean, so I named the fields `value1` through `value4` and kept them in the same order as the file. The fields are private, with getters and setters to read or change them. `toString()` puts each value on its own labeled line.
+3. I make an `ArrayList<Restaurant>` in `main` and pass it to `loadRestaurants`. The method adds each restaurant to the list so it can be picked later.
+4. I make a `Random` in `main` and pass it to `printRandomRestaurant`. That method checks for an empty list before picking an index and printing the restaurant at that spot.
+5. I put the loading and printing in separate methods so I can see what happens in `main` without reading all the file and printing code at once.
 
 ## How to run it
 
-From this folder, run `javac Main.java Restaurant.java`, then run `java Main`.
+Run these commands from the `RestaurantProject1` folder so Java can find `src/restaurants.txt`.
 
-When the program asks, you can try these answers:
+```sh
+javac Main.java Restaurant.java
+java Main
+```
 
-- Name: Ani's Restaurant
-- Wait time: 30
-- Rating: 5
-- Price range: $55 - $85
-- Hours open: Mon-Fri 10am-11pm, Sat-Sun closed
-
-After you answer all five questions, the program prints the restaurant's information.
+Each run prints one restaurant with its name, four numbers, and hours.
